@@ -8,6 +8,7 @@ builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 // Подключение контроллеров
 builder.Services.AddControllers();
 builder.Services.AddHttpClient<ExboApiService>();
+builder.Services.AddHttpClient<ItemCatalogService>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
