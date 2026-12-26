@@ -1,3 +1,4 @@
+using STMarket.Server.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Настройка порта для Render
@@ -6,6 +7,7 @@ builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 
 // Подключение контроллеров
 builder.Services.AddControllers();
+builder.Services.AddHttpClient<ExboApiService>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
