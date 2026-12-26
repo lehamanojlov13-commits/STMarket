@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using STMarket.Server.Services;
 
@@ -20,9 +21,12 @@ public class PriceHistoryController : ControllerBase
         [FromQuery] int days = 30)
     {
         if (days < 1 || days > 365)
-            return BadRequest(new { error = "Период должен быть от 1 до 365 дней" });
+            return BadRequest(new
+            {
+                error = "Период должен быть от 1 до 365 дней"
+            });
 
-        var history = await _historyService.GetHistoryAsync(
+        var history = await _historyService.GetPriceHistoryAsync(
             itemId,
             DateTime.UtcNow.AddDays(-days));
 
