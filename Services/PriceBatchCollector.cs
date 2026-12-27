@@ -8,7 +8,7 @@ namespace STMarket.Server.Services;
 
 public class PriceBatchCollector
 {
-    private const int BatchSize = 3;
+    private const int BatchSize = 1;
 
     private readonly MarketDbContext _db;
     private readonly ItemCatalogService _catalog;
