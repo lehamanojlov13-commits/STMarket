@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using STMarket.Server.Models;
 
 namespace STMarket.Server.Data;
@@ -12,6 +12,8 @@ public class MarketDbContext : DbContext
     }
 
     public DbSet<PriceSnapshot> PriceSnapshots { get; set; }
+
+    public DbSet<CollectorState> CollectorStates { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
