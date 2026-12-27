@@ -1,0 +1,24 @@
+name: STMarket Price Collector
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: stmarket-price-collector
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Collect price batch
+        env:
+          COLLECTOR_SECRET: ${{ secrets.COLLECTOR_SECRET }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --header "X-Collector-Key: ${COLLECTOR_SECRET}" \
+            https://stmarket-server.onrender.com/api/collector/batch
