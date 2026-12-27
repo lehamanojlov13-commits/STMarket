@@ -16,7 +16,7 @@ partial class MarketDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226220938_AddAuctionLotDetails";
+    public override string LastMigrationId => "20261227004544_AddCollectorState";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -26,6 +26,25 @@ partial class MarketDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+        modelBuilder.Entity("STMarket.Server.Models.CollectorState", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<int>("CurrentIndex")
+                    .HasColumnType("integer");
+
+                b.Property<DateTime>("LastUpdated")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id");
+
+                b.ToTable("CollectorStates");
+            });
 
         modelBuilder.Entity("STMarket.Server.Models.PriceSnapshot", b =>
             {
