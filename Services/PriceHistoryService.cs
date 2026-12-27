@@ -44,21 +44,14 @@ public class PriceHistoryService
     }
 
     public async Task<List<PriceHistoryPoint>> GetPriceHistoryAsync(
-        string itemId,
-        DateTime from)
+    string itemId,
+    DateTime from)
     {
-        var snapshots = await _db.PriceSnapshots
+        return await _db.PriceSnapshots
+            .AsNoTracking()
             .Where(x => x.ItemId == itemId &&
                         x.RecordedAt >= from &&
                         x.Price > 0)
-            .Select(x => new
-            {
-                x.RecordedAt,
-                x.Price
-            })
-            .ToListAsync();
-
-        return snapshots
             .GroupBy(x => x.RecordedAt)
             .OrderBy(group => group.Key)
             .Select(group => new PriceHistoryPoint
@@ -69,7 +62,7 @@ public class PriceHistoryService
                 AveragePrice = group.Average(x => x.Price),
                 TotalLots = group.Count()
             })
-            .ToList();
+            .ToListAsync();
     }
 }
 
@@ -85,3 +78,4 @@ public class PriceHistoryPoint
 
     public int TotalLots { get; set; }
 }
+
